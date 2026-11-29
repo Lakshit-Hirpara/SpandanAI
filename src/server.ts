@@ -372,13 +372,13 @@ async function api(req: IncomingMessage, res: ServerResponse, url: URL) {
 const project = fileURLToPath(new URL('../', import.meta.url));
 const publicDir = resolve(project, 'public');
 const vendors: Record<string, string> = {
-  '/vendor/leaflet.js': 'node_modules/leaflet/dist/leaflet.js',
-  '/vendor/leaflet.css': 'node_modules/leaflet/dist/leaflet.css',
-  '/vendor/leaflet.js.map': 'node_modules/leaflet/dist/leaflet.js.map',
-  '/fonts/bricolage.woff2': 'node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2',
-  '/fonts/instrument.woff2': 'node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2',
-  '/fonts/inter.woff2': 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
-  '/fonts/geist-mono.woff2': 'node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2'
+  '/vendor/leaflet.js': 'public/vendor/leaflet.js',
+  '/vendor/leaflet.css': 'public/vendor/leaflet.css',
+  '/vendor/leaflet.js.map': 'public/vendor/leaflet.js.map',
+  '/fonts/bricolage.woff2': 'public/fonts/bricolage.woff2',
+  '/fonts/instrument.woff2': 'public/fonts/instrument.woff2',
+  '/fonts/inter.woff2': 'public/fonts/inter.woff2',
+  '/fonts/geist-mono.woff2': 'public/fonts/geist-mono.woff2'
 };
 const mime: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -445,9 +445,13 @@ const server = createServer(async (req, res) => {
     }
   }
 });
-server.listen(port, host, () => {
-  startWhatsApp();
-  startEmail();
-  const address = server.address();
-  console.log(`Spandan AI running at http://${host}:${typeof address === 'object' && address ? address.port : port}`);
-});
+export { server, api, staticFile, Problem };
+
+if (!process.env.VERCEL) {
+  server.listen(port, host, () => {
+    startWhatsApp();
+    startEmail();
+    const address = server.address();
+    console.log(`Spandan AI running at http://${host}:${typeof address === 'object' && address ? address.port : port}`);
+  });
+}

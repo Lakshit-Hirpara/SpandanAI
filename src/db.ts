@@ -4,10 +4,12 @@ import { dirname, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { SQLInputValue } from 'node:sqlite';
 
-const filename = process.env.DATABASE_PATH || './data/spandan.sqlite';
+const defaultPath = process.env.VERCEL ? ':memory:' : './data/spandan.sqlite';
+const filename = process.env.DATABASE_PATH || defaultPath;
 if (filename !== ':memory:') mkdirSync(dirname(resolve(filename)), { recursive: true, mode: 0o700 });
 export const db = new DatabaseSync(filename, { timeout: 5000 });
-db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;');
+if (filename !== ':memory:') db.exec('PRAGMA journal_mode=WAL;');
+db.exec('PRAGMA foreign_keys=ON;');
 db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
 
 export type Row = Record<string, any>;
