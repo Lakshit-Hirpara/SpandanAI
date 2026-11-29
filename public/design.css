@@ -1,0 +1,32 @@
+@font-face {
+  font-family: Instrument;
+  src: url("/fonts/instrument.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Bricolage;
+  src: url("/fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --font-body: Instrument, system-ui, sans-serif;
+  --font-heading: Bricolage, var(--font-body);
+  --surface: #f9fbf7;
+  --canvas: #eef3ee;
+  --border: #dce6dc;
+  --text: #172821;
+  --text-muted: #4e6257;
+  --primary: #176348;
+  --primary-hover: #104e37;
+  --accent: #d9efaa;
+  --night: #101c24;
+  --night-raised: #152b27;
+  --night-text: #f3f7ef;
+  --night-muted: #c4d5cc;
+  --radius-control: 9px;
+  --radius-panel: 20px;
+  --surface-shadow: 0 1px 2px #13271d0b, 0 9px 28px #13271d08;
+}
